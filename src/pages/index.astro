@@ -1,16 +1,111 @@
 ---
+import "@fontsource/poppins";
 
+import api from "../api";
+import Button from "../components/Button.astro";
+import Layout from "../layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+let projects = await api.list();
+
+projects = projects.sort((a) => (a.featured ? -1 : 1)).slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <header>
+    <h1>Venta de Pollos Frescos</h1>
+    <p>
+      tenemos mas de 20 años vendiendo en Puerto ordaz el mejor pollo fresco
+    </p>
+    <div>
+      <a href="/proyectos">
+        <Button>Proyectos</Button>
+      </a>
+
+      <a href="#contact">
+        <Button class="primary">Contacto</Button>
+      </a>
+    </div>
+  </header>
+  <section>
+    {
+      projects.map((project) => (
+        <a href={`/${project.id}`}>
+          <ProjectCard project={project} />
+        </a>
+      ))
+    }
+  </section>
+  <article id="contact">
+    <form
+      action="https://docs.google.com/forms/d/e/1FAIpQLScEgVcaWfleUAK5LNNnJ2hWzvQ7sddNNWroq2hDOIXjF5FTjg/formResponse?submit=Submit&usp=pp_url"
+    >
+      <label
+        >Nombre
+        <input type="text" name="entry.1208585077" />
+      </label>
+      <label
+        >Email
+        <input type="email" name="entry.1663897767" />
+      </label>
+      <label
+        >Mensaje
+        <textarea name="entry.219880930"></textarea>
+      </label>
+      <Button class="primary">Enviar</Button>
+    </form>
+  </article>
+</Layout>
+
+<style>
+  header {
+    max-width: 768px;
+    text-align: center;
+    margin: 0 auto;
+    margin-bottom: 48px;
+    padding: 48px 0;
+
+    & h1 {
+      font-weight: 800;
+    }
+
+    & div {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  article {
+    max-width: 1140px;
+    padding: 0 24px;
+    margin: 0 auto;
+    width: fit-content;
+    min-width: 480px;
+    margin-top: 48px;
+    form {
+      background-color: white;
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+
+      & label {
+        display: grid;
+        gap: 6px
+        & input,
+        textarea {
+          padding: 12px;
+          border: 1ps solid black;
+          border-radius: 6px;
+        }
+      }
+    }
+  }
+</style>

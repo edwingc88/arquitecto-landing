@@ -1,0 +1,70 @@
+---
+import { ViewTransitions } from "astro:transitions";
+import Button from "./components/Button.astro";
+
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/600.css";
+import "./globals.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro</title>
+    <ViewTransitions />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Arq. Federico Molachino</a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer><small>Arq. Federico Molachino</small></footer>
+  </body>
+</html>
+
+<style>
+  body {
+    display: grid;
+    grid-template-rows: 60px 1fr 60px;
+    min-height: 100vh;
+    height: 100%;
+    gap: 24px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    & a {
+      max-width: 1140px;
+      padding: 0 24px;
+      font-weight: 600;
+    }
+  }
+
+  main {
+    margin: 0 auto;
+    max-width: 1140px;
+    padding: 0 24px;
+    width: 100%;
+  }
+
+  footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    display: grid;
+    place-content: center;
+    & small {
+      max-width: 1140px;
+      padding: 0 24px;
+      font-weight: 600;
+    }
+  }
+</style>

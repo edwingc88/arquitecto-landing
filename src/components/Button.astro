@@ -1,0 +1,19 @@
+<button {...Astro.props}>
+  <slot />
+</button>
+
+<style>
+  button {
+    background: var(--secondary);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .primary {
+    background: var(--primary);
+    color: var(--secondary);
+  }
+</style>
